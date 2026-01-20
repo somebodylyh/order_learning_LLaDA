@@ -1,0 +1,65 @@
+# Order Learning Experiment Configuration
+# Default configuration for MDM order learning experiments
+
+# Model Configuration
+model:
+  vocab_size: 16            # 0-9 digits + operators + special tokens
+  hidden_dim: 128           # Hidden dimension
+  num_layers: 4             # Number of transformer layers
+  num_heads: 4              # Number of attention heads
+  dropout: 0.1              # Dropout rate
+  max_seq_len: 64           # Maximum sequence length
+  mask_token_id: 15         # Token ID for [MASK]
+
+# Order Policy Configuration
+order_policy:
+  hidden_dim: 64            # Hidden dimension for policy network
+  num_layers: 2             # Number of layers in policy network
+  temperature: 1.0          # Softmax temperature for sampling
+
+# Objective Configuration
+objective:
+  type: "info_gain"         # Objective type: info_gain, entropy, random
+  gamma: 0.99               # Discount factor for future rewards
+  normalize: true           # Whether to normalize information gain
+
+# Data Configuration
+data:
+  task: "addition"          # Task type: addition, multiplication, mixed
+  num_digits: 3             # Number of digits per operand
+  train_size: 10000         # Training set size
+  val_size: 1000            # Validation set size
+  test_size: 1000           # Test set size
+  seed: 42                  # Random seed for data generation
+
+# Training Configuration
+training:
+  batch_size: 64            # Batch size
+  learning_rate: 1e-4       # Learning rate for MDM
+  policy_lr: 1e-4           # Learning rate for order policy
+  num_epochs: 100           # Number of training epochs
+  warmup_steps: 1000        # Number of warmup steps
+  weight_decay: 0.01        # Weight decay
+  grad_clip: 1.0            # Gradient clipping norm
+  eps: 1e-3                 # Epsilon for masking ratio (see LLaDA)
+
+# Generation Configuration
+generation:
+  num_steps: 16             # Number of demasking steps
+  block_length: 1           # Block length for semi-autoregressive
+  remasking: "low_confidence"  # Remasking strategy: low_confidence, random
+  cfg_scale: 0.0            # Classifier-free guidance scale
+
+# Logging Configuration
+logging:
+  log_interval: 100         # Log every N steps
+  eval_interval: 1000       # Evaluate every N steps
+  save_dir: "outputs"       # Directory to save outputs
+  experiment_name: "order_learning"  # Experiment name
+  use_wandb: false          # Whether to use wandb
+  wandb_project: "order-learning"  # Wandb project name
+
+# Device Configuration
+device:
+  cuda: true                # Use CUDA if available
+  seed: 42                  # Global random seed

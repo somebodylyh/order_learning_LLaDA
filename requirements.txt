@@ -1,0 +1,27 @@
+# Order Learning Requirements
+# Core dependencies for MDM order learning experiments
+# Aligned with LLaDA project dependencies
+
+# PyTorch (core framework) - same as LLaDA
+torch>=2.0
+
+# Transformers - LLaDA uses 4.38.2, we align with it for compatibility
+transformers==4.38.2
+
+# Numerical computing - same as LLaDA
+numpy>=1.21
+
+# Datasets (for potential data loading utilities)
+datasets
+
+# Configuration
+pyyaml>=6.0
+
+# Visualization (optional)
+matplotlib>=3.5
+
+# Logging and monitoring (optional)
+wandb
+
+# Progress bars
+tqdm>=4.60
